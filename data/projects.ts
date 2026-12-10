@@ -1,309 +1,175 @@
-import { Project } from "@/types";
+import type { Project } from "@/types";
 
+/** Ordered by weight on a CV: biggest product first. Slugs of older entries are kept so existing links still resolve. */
 const projects: Project[] = [
   {
-    id: 1,
-    heading: "Education Management Platform",
-    subHeading: "Full-Stack Academic & Administration System",
+    slug: "infinity-exams-unified-digital-assessment-platform",
+    title: "Infinity Exams",
+    tagline: "Multi-tenant assessment platform — web & mobile",
+    meta: "Client project · 1.5 years",
+    categories: ["Web App", "Mobile"],
+    url: "https://infinityexams.com",
+    summary:
+      "A multi-tenant assessment platform connecting students, teachers and institutes, with white-label admin dashboards for school-wide rollout, AI-assisted question digitization and a React Native app for taking exams.",
+    highlights: [
+      "White-label admin dashboards per institute",
+      "Gemini API turns existing PDFs into editable questions",
+      "React Native app for secure exam-taking and live results",
+      "Academic performance tracking for students and teachers",
+    ],
+    challenges: [
+      "Isolating data between tenants on one database",
+      "High-volume concurrent submissions at exam start",
+      "Reliable text extraction from scanned, mixed-language PDFs",
+    ],
+    solutions: [
+      "Tenant-scoped PostgreSQL schema with type-safe Drizzle queries",
+      "Lean Express API tuned for burst writes",
+      "Gemini-based extraction pipeline with a teacher review step",
+      "Owned DevOps: VPS deploys, domains and payment workflows",
+    ],
+    stack: ["Next.js", "React Native (Expo)", "Node.js", "Express", "PostgreSQL", "Drizzle ORM", "Gemini API", "Tailwind CSS", "TypeScript"],
+  },
+  {
     slug: "education-management-platform-full-stack-academic-administration-system",
+    title: "LinearEdu",
+    tagline: "Enterprise education management platform",
+    meta: "Client project · 3 months",
+    categories: ["Web App"],
     thumbnail: "/projects/linear.jpg",
-    content:
-      "A complete education management solution featuring a modern public website and a role-based admin dashboard. The platform streamlines academic workflows, finance management, student records, attendance, exams, and performance tracking with a scalable, type-safe architecture.",
-    url: "https://academy.linearedu.com",
-
-    requirements: `
-      <ul>
-        <li><b>Website:</b> Modern public-facing platform</li>
-        <li><b>Auth:</b> Role-based authentication</li>
-        <li><b>Dashboards:</b> Admin, Staff, Teacher, Student</li>
-        <li><b>Academics:</b> Courses, batches, exams, attendance</li>
-        <li><b>Finance:</b> Fees, salaries, expenses, fines</li>
-        <li><b>Records:</b> Centralized student data</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Permissions:</b> Multi-role access control</li>
-        <li><b>Data:</b> Large academic datasets</li>
-        <li><b>Finance:</b> Accurate financial tracking</li>
-        <li><b>Scale:</b> Performance with growth</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>Security:</b> JWT-based RBAC</li>
-        <li><b>Architecture:</b> Modular academic system</li>
-        <li><b>Records:</b> Unified student profiles</li>
-        <li><b>ORM:</b> Type-safe Drizzle ORM</li>
-        <li><b>Frontend:</b> Optimized Next.js rendering</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>Framework:</b> Next.js</li>
-        <li><b>Language:</b> TypeScript</li>
-        <li><b>ORM:</b> Drizzle ORM</li>
-        <li><b>Database:</b> PostgreSQL</li>
-        <li><b>Auth:</b> JWT</li>
-        <li><b>UI:</b> Heroui</li>
-      </ul>
-    `,
+    url: "https://linearedu.com",
+    summary:
+      "A role-based education management system with dedicated dashboards for admins, teachers, staff and students, covering academics, attendance, exams and a full finance module.",
+    highlights: [
+      "Dashboards and permissions for 4 roles",
+      "Courses, exam scheduling, attendance and grading",
+      "Finance: tuition, salaries, expenses and fines",
+      "90+ Lighthouse score across all views",
+    ],
+    challenges: [
+      "Multi-role access control without permission leaks",
+      "Large academic datasets per institute",
+      "Accurate, auditable financial tracking",
+    ],
+    solutions: [
+      "JWT-based RBAC enforced on every route",
+      "Modular academic domain with unified student profiles",
+      "Type-safe PostgreSQL access through Drizzle ORM",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "JWT", "HeroUI", "Tailwind CSS"],
   },
-
   {
-    id: 2,
-    heading: "Martege Ecommerce Platform",
-    subHeading: "High-Traffic Full-Stack Ecommerce Solution",
     slug: "martege-ecommerce-platform-high-traffic-full-stack-ecommerce-solution",
+    title: "Martege",
+    tagline: "E-commerce platform serving 10k+ monthly users",
+    meta: "Client project · 6 months",
+    categories: ["E-commerce", "Web App"],
     thumbnail: "/projects/martege.jpg",
-    content:
-      "A scalable ecommerce platform handling 10k+ monthly users with dynamic pricing, secure payments, and real-time cart functionality.",
     url: "https://martege.com",
-
-    requirements: `
-      <ul>
-        <li><b>Auth:</b> Secure login system</li>
-        <li><b>Products:</b> Dynamic pricing & variants</li>
-        <li><b>Cart:</b> Real-time checkout</li>
-        <li><b>Payments:</b> SSLC integration</li>
-        <li><b>Admin:</b> Store management panel</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Pricing:</b> Complex dynamic rules</li>
-        <li><b>Security:</b> User authentication</li>
-        <li><b>Traffic:</b> High concurrency</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>Auth:</b> BetterAuth (OAuth & Email)</li>
-        <li><b>Cart:</b> Real-time pricing engine</li>
-        <li><b>Payments:</b> SSLC secure gateway</li>
-        <li><b>Performance:</b> ISR & SSG</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>Framework:</b> Next.js</li>
-        <li><b>Backend:</b> Node.js</li>
-        <li><b>Database:</b> MySQL</li>
-        <li><b>Auth:</b> BetterAuth</li>
-        <li><b>UI:</b> Shadcn/UI & Tailwind CSS</li>
-      </ul>
-    `,
+    summary:
+      "A feature-rich e-commerce platform with dynamic product variants, real-time cart pricing, secure payments and a central admin dashboard for products, orders and analytics.",
+    highlights: [
+      "10,000+ monthly users",
+      "Real-time cart priced by size, colour and other attributes",
+      "Unified OAuth and email sign-in",
+      "Admin dashboard with live order tracking",
+    ],
+    challenges: [
+      "Complex multi-attribute pricing rules",
+      "Securing accounts and checkout",
+      "Staying fast under concurrent traffic",
+    ],
+    solutions: [
+      "Server-side pricing engine shared by cart and checkout",
+      "BetterAuth for OAuth and email authentication",
+      "SSLCommerz payment gateway",
+      "SSG/ISR for 90+ Lighthouse and 95%+ mobile responsiveness",
+    ],
+    stack: ["Next.js", "Node.js", "Express", "MySQL", "BetterAuth", "shadcn/ui", "Tailwind CSS", "TypeScript"],
   },
-
   {
-    id: 3,
-    heading: "ZeroDeft Agency Website",
-    subHeading: "High-Performance Digital Agency Website",
-    slug: "zerodeft-agency-website-high-performance-digital-agency-website",
-    thumbnail: "/projects/zerodeft.jpg",
-    content: "A modern agency website focused on performance, animations, and reusable components.",
-    url: "https://zerodeft.com",
-
-    requirements: `
-      <ul>
-        <li><b>Design:</b> Modern agency look</li>
-        <li><b>Animation:</b> Smooth transitions</li>
-        <li><b>Speed:</b> High PageSpeed</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Balance:</b> Animations vs speed</li>
-        <li><b>Code:</b> Maintainable components</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>Animation:</b> Framer Motion</li>
-        <li><b>Optimization:</b> Lazy loading</li>
-        <li><b>Result:</b> 98/100 PageSpeed</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>Framework:</b> Next.js</li>
-        <li><b>Styling:</b> Tailwind CSS</li>
-        <li><b>UI:</b> HeroUI</li>
-      </ul>
-    `,
-  },
-
-  {
-    id: 4,
-    heading: "Evilim Ecommerce Platform",
-    subHeading: "Secure & Performance-Optimized Online Store",
     slug: "evilim-ecommerce-platform-secure-performance-optimized-online-store",
+    title: "Evilim",
+    tagline: "Secure, performance-optimized online store",
+    meta: "Client project",
+    categories: ["E-commerce", "Web App"],
     thumbnail: "/projects/evilim.jpg",
-    content: "A secure ecommerce platform with OAuth authentication, real-time cart, and admin dashboard.",
     url: "https://evilim.com",
-
-    requirements: `
-      <ul>
-        <li><b>Auth:</b> OAuth & email login</li>
-        <li><b>Cart:</b> Real-time updates</li>
-        <li><b>Admin:</b> Store management</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Security:</b> Prevent unauthorized access</li>
-        <li><b>State:</b> Cart synchronization</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>Auth:</b> Auth.js integration</li>
-        <li><b>Cart:</b> Optimized state handling</li>
-        <li><b>SEO:</b> SSG & ISR</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>Frontend:</b> Next.js</li>
-        <li><b>Backend:</b> Django</li>
-        <li><b>Auth:</b> Auth.js</li>
-        <li><b>Database:</b> MySQL</li>
-      </ul>
-    `,
+    summary: "A full-stack store on Next.js and Django with OAuth sign-in, a real-time cart, order tracking and an admin dashboard.",
+    highlights: ["OAuth and email login", "Real-time cart and order tracking", "Admin store management"],
+    challenges: ["Preventing unauthorized access", "Keeping the cart in sync across sessions"],
+    solutions: ["Auth.js on a Django REST backend", "Optimized cart state handling", "SSG and ISR for SEO and speed"],
+    stack: ["Next.js", "Django", "Django REST Framework", "Auth.js", "MySQL", "Tailwind CSS"],
   },
-
   {
-    id: 5,
-    heading: "Sundarban Interior Furniture",
-    subHeading: "Business Website & Custom CMS",
+    slug: "infinity-axis-corporate-platform-brand-hub",
+    title: "Infinity Axis Tech",
+    tagline: "Corporate platform & brand hub",
+    meta: "Company project",
+    categories: ["Website"],
+    url: "https://infinityaxistech.com",
+    summary:
+      "The company's official web presence, delivered in a rapid sprint: a premium, interactive B2B site built for client acquisition.",
+    highlights: ["Scroll-triggered animations and page transitions", "Fully responsive B2B layout", "Launched under a tight deadline"],
+    challenges: ["Rich motion without hurting load time", "Shipping a polished site in one sprint"],
+    solutions: ["Framer Motion with transform-only animations", "Modular, reusable TypeScript components"],
+    stack: ["Next.js", "Framer Motion", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    slug: "zerodeft-agency-website-high-performance-digital-agency-website",
+    title: "ZeroDeft",
+    tagline: "High-performance digital agency website",
+    meta: "Client project",
+    categories: ["Website"],
+    thumbnail: "/projects/zerodeft.jpg",
+    url: "https://zerodeft.com",
+    summary: "A modern agency website focused on performance, motion and reusable components.",
+    highlights: ["98/100 Google PageSpeed", "Smooth scroll-triggered animation", "Modern agency layout"],
+    challenges: ["Balancing animation against speed", "Keeping components maintainable"],
+    solutions: ["Framer Motion with lazy-loaded sections", "Shared component library"],
+    stack: ["Next.js", "Framer Motion", "HeroUI", "Tailwind CSS"],
+  },
+  {
     slug: "sundarban-interior-furniture-business-website-custom-cms",
+    title: "Sundarban Interior",
+    tagline: "Business website with a custom CMS theme",
+    meta: "Client project",
+    categories: ["Website"],
     thumbnail: "/projects/sundarban.jpg",
-    content: "A custom WordPress business website optimized for SEO and performance.",
     url: "https://sundarbaninteriorfurniture.com",
-
-    requirements: `
-      <ul>
-        <li><b>Design:</b> Brand-focused layout</li>
-        <li><b>SEO:</b> Search optimization</li>
-        <li><b>CMS:</b> Easy content updates</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Brand:</b> Visual consistency</li>
-        <li><b>Speed:</b> Performance optimization</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>Theme:</b> Custom WordPress theme</li>
-        <li><b>SEO:</b> Yoast optimization</li>
-        <li><b>Performance:</b> Cloudflare & LiteSpeed</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>CMS:</b> WordPress</li>
-        <li><b>Builder:</b> Elementor</li>
-        <li><b>SEO:</b> Yoast</li>
-      </ul>
-    `,
+    summary: "A custom WordPress business website, optimized for SEO and speed, that the client updates without a developer.",
+    highlights: ["Custom WordPress theme", "SEO with Yoast", "Easy content updates"],
+    challenges: ["Visual consistency with the brand", "Performance on shared hosting"],
+    solutions: ["Brand-driven custom theme", "Cloudflare CDN and LiteSpeed caching"],
+    stack: ["WordPress", "Elementor", "Yoast SEO", "Cloudflare"],
   },
-
   {
-    id: 6,
-    heading: "MS Aayan Tiles & Sanitary",
-    subHeading: "Product-Focused Business Website",
     slug: "ms-aayan-tiles-sanitary-product-focused-business-website",
+    title: "M/S Aayan Tiles",
+    tagline: "Product-focused business website",
+    meta: "Client project",
+    categories: ["Website"],
     thumbnail: "/projects/ms_ayan.jpg",
-    content: "A product-centric business website designed for engagement and lead generation.",
-    url: "https://msaayantiles.com",
-
-    requirements: `
-      <ul>
-        <li><b>Catalog:</b> Product listings</li>
-        <li><b>Design:</b> Responsive UI</li>
-        <li><b>Leads:</b> Inquiry forms</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Navigation:</b> Product organization</li>
-        <li><b>Mobile:</b> UX optimization</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>UX:</b> Intuitive layout</li>
-        <li><b>Forms:</b> Lead capture integration</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>CMS:</b> WordPress</li>
-        <li><b>SEO:</b> Yoast</li>
-        <li><b>CDN:</b> Cloudflare</li>
-      </ul>
-    `,
+    url: "https://msayantiles.com",
+    summary: "A product-centric showcase built for engagement and lead generation.",
+    highlights: ["Structured product catalogue", "Lead capture forms", "Responsive UI"],
+    challenges: ["Organizing a large product range", "Mobile browsing experience"],
+    solutions: ["Category-first navigation", "Inquiry forms wired to the sales inbox"],
+    stack: ["WordPress", "Yoast SEO", "Cloudflare"],
   },
-
   {
-    id: 7,
-    heading: "BD Dream Interior Design Solution",
-    subHeading: "Full-Service Interior & Architectural Design Website",
     slug: "bd-dream-interior-design-solution-full-service-interior-architectural-design-website",
+    title: "BD Dream Interior",
+    tagline: "Interior & architectural design studio website",
+    meta: "Client project",
+    categories: ["Website"],
     thumbnail: "/projects/bd_dream.jpg",
-    content: "An elegant interior design website highlighting services and project portfolios.",
     url: "https://bddreaminterior.com",
-
-    requirements: `
-      <ul>
-        <li><b>Design:</b> Premium visuals</li>
-        <li><b>Services:</b> Clear presentation</li>
-        <li><b>Portfolio:</b> Project showcase</li>
-      </ul>
-    `,
-
-    challenges: `
-      <ul>
-        <li><b>Clarity:</b> Service structure</li>
-        <li><b>Speed:</b> Performance optimization</li>
-      </ul>
-    `,
-
-    solutions: `
-      <ul>
-        <li><b>Theme:</b> Custom WordPress build</li>
-        <li><b>SEO:</b> Best practices</li>
-        <li><b>Performance:</b> CDN & caching</li>
-      </ul>
-    `,
-
-    techUsed: `
-      <ul>
-        <li><b>CMS:</b> WordPress</li>
-        <li><b>Builder:</b> Elementor</li>
-        <li><b>SEO:</b> Yoast</li>
-      </ul>
-    `,
+    summary: "An elegant studio website presenting services and a project portfolio.",
+    highlights: ["Premium visual presentation", "Clear service structure", "Project showcase"],
+    challenges: ["Making many services easy to scan", "Image-heavy pages that stay fast"],
+    solutions: ["Custom WordPress build", "CDN, caching and SEO best practices"],
+    stack: ["WordPress", "Elementor", "Yoast SEO"],
   },
 ];
 

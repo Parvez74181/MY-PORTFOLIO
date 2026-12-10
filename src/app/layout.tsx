@@ -1,36 +1,31 @@
-import type { Metadata } from "next";
-import { Lexend } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ContactForm from "@/components/ContactForm";
+import { PROFILE } from "@data/profile";
 
-const lexend = Lexend({
-  variable: "--font-lexend",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Hello, I'm Parvez. A full-stack web developer",
-  description:
-    "I’m Parvez, a full-stack web developer specializing in modern, user-friendly web design, fast and scalable web development, and custom WordPress solutions. Explore my portfolio to see high-performance projects and innovative solutions for businesses of all sizes.",
+  metadataBase: new URL("https://parvez-folio.vercel.app"),
+  title: { default: `${PROFILE.name} — ${PROFILE.role}`, template: `%s — ${PROFILE.short}` },
+  description: PROFILE.summary,
+  openGraph: { type: "website", title: `${PROFILE.name} — ${PROFILE.role}`, description: PROFILE.summary, images: ["/me.jpg"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0b0b0c" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-bg scroll-smooth">
-      <body className={`${lexend.variable} ${lexend.className} antialiased `}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="font-sans antialiased">
         <Providers>
           <Navbar />
-          <main className="">{children}</main>
+          <main>{children}</main>
           <Footer />
-          <ContactForm />
         </Providers>
       </body>
     </html>

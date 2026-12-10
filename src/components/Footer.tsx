@@ -1,48 +1,22 @@
-"use client";
+import { PROFILE } from "@data/profile";
 
-import Link from "next/link";
-import navItems from "../../data/navItems";
-import { LogoFacebook, LogoGithub, LogoInstagram, LogoLinkedin } from "react-ionicons";
-import Reveal from "./animation/Reveal";
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="border-t border-dark ">
-      <div className="section py-5 flex items-center gap-3 xs:flex-row flex-col justify-between">
-        <Reveal type="left">
-          <div className="space-x-5">
-            {navItems.map((item) => (
-              <Link key={item.name} href={item.url}>
-                {item.name}
-              </Link>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal type="right">
-          <div className=" flex items-center justify-center  gap-3 ">
-            <Link
-              href={
-                "https://www.linkedin.com/in/md-joy-parvez-8100a0203?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-              }
-              target="_blank"
-            >
-              <LogoLinkedin color={"#2c363f"} height="24px" width="24px" />
-            </Link>
-            <Link href={"https://www.facebook.com/share/16g32KB4pJ/"} target="_blank">
-              <LogoFacebook color={"#2c363f"} height="24px" width="24px" />
-            </Link>
-
-            <Link href={"https://github.com/Parvez74181"} target="_blank">
-              <LogoGithub color={"#2c363f"} height="24px" width="24px" />
-            </Link>
-            <Link href={"https://www.instagram.com/md__.parvez?igsh=aGVyZjFuc3ZmNWYz"} target="_blank">
-              <LogoInstagram color={"#2c363f"} height="24px" width="24px" />
-            </Link>
-          </div>
-        </Reveal>
+    <footer className="border-t border-line">
+      <div className="container-x flex flex-col gap-4 py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {PROFILE.name}. Built with Next.js.
+        </p>
+        <ul className="flex gap-5">
+          {PROFILE.socials.map((s) => (
+            <li key={s.label}>
+              <a href={s.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

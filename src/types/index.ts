@@ -1,13 +1,26 @@
+export type ProjectCategory = "Web App" | "E-commerce" | "Mobile" | "Website";
+
 export interface Project {
-  id: number;
-  heading: string;
-  subHeading: string;
   slug: string;
-  thumbnail: string;
-  content: string;
-  url: string;
-  requirements: string;
-  challenges: string;
-  solutions: string;
-  techUsed: string;
+  title: string;
+  tagline: string;
+  /** Client / Company / Personal, plus duration when known. */
+  meta: string;
+  categories: ProjectCategory[];
+  /** Omitted when no screenshot exists; the card falls back to a typographic cover. */
+  thumbnail?: string;
+  url?: string;
+  summary: string;
+  highlights: string[];
+  challenges: string[];
+  solutions: string[];
+  stack: string[];
+}
+
+export interface TimelineItem {
+  period: string;
+  title: string;
+  org: string;
+  badge?: string;
+  points?: string[];
 }

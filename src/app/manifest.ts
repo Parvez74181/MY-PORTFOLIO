@@ -1,15 +1,15 @@
+import { PROFILE } from "@data/profile";
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Parvez Portfolio",
-    short_name: "Parvez Portfolio",
-    description:
-      "I’m Parvez, a full-stack web developer specializing in modern, user-friendly web design, fast and scalable web development, and custom WordPress solutions. Explore my portfolio to see high-performance projects and innovative solutions for businesses of all sizes.",
+    name: "Md Joy Parvez — Portfolio",
+    short_name: "Parvez",
+    description: PROFILE.summary,
     start_url: "/",
     display: "standalone",
-    background_color: "#F2F5EA",
-    theme_color: "#F2F5EA",
+    background_color: "#0b0b0c",
+    theme_color: "#0b0b0c",
     icons: [
       {
         src: "/favicon.ico",
