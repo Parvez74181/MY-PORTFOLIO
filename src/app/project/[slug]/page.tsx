@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           {p.url && (
             <ButtonLink href={p.url} external>
-              Visit live site <ArrowUpRight />
+              {p.url.includes("play.google.com") ? "View on Google Play" : "Visit live site"} <ArrowUpRight />
             </ButtonLink>
           )}
         </div>

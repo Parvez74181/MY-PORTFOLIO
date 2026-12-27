@@ -28,7 +28,7 @@ export const NAV = [
 
 export const STATS = [
   { value: "3+", label: "Years building" },
-  { value: "12", label: "Products shipped" },
+  { value: "15", label: "Products shipped" },
   { value: "10k+", label: "Monthly users served" },
 ] as const;
 
