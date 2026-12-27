@@ -9,7 +9,7 @@ export const PROFILE = {
   phone: "+880 1580-618924",
   cv: "https://drive.google.com/file/d/1nFcUcuvnRqEHwTcQs8vX-zOWFIMSN7NV/view",
   summary:
-    "Full-stack engineer with 3+ years shipping SaaS platforms, internal systems and cross-platform mobile apps with Next.js, Node.js, Expo and PostgreSQL — including LLM features built on the Gemini API.",
+    "Full-stack engineer with 3+ years shipping SaaS platforms, internal systems and cross-platform mobile apps with Next.js, Node.js, Expo and PostgreSQL — including LLM features built on Claude and Gemini.",
   socials: [
     { label: "GitHub", href: "https://github.com/Parvez74181" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/md-joy-parvez-8100a0203" },
@@ -28,7 +28,7 @@ export const NAV = [
 
 export const STATS = [
   { value: "3+", label: "Years building" },
-  { value: "9", label: "Products shipped" },
+  { value: "12", label: "Products shipped" },
   { value: "10k+", label: "Monthly users served" },
 ] as const;
 
@@ -85,7 +85,7 @@ export const SERVICES = [
 
 export const STACK = [
   { group: "Frontend", items: ["Next.js", "React", "React Native", "Expo", "Astro", "TypeScript", "Tailwind CSS"] },
-  { group: "Backend", items: ["Node.js", "Express", "Django", "DRF", "REST APIs", "Auth.js", "BetterAuth", "JWT"] },
-  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Drizzle ORM", "Prisma"] },
-  { group: "AI & DevOps", items: ["Gemini API", "OpenAI API", "Docker", "VPS", "Vercel", "Fly.io", "Cloudflare", "EAS"] },
+  { group: "Backend", items: ["Node.js", "Express", "BullMQ", "Django", "DRF", "REST APIs", "Auth.js", "BetterAuth", "JWT"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "pgvector", "Redis", "Drizzle ORM", "Prisma"] },
+  { group: "AI & DevOps", items: ["Claude API", "Gemini API", "OpenAI API", "Docker", "VPS", "Vercel", "Fly.io", "Cloudflare", "EAS"] },
 ] as const;
