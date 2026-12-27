@@ -80,6 +80,18 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       <div className="mt-16 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-mono text-xs tracking-widest text-muted uppercase">Why this stack</h2>
+        <dl className="divide-y divide-line border-y border-line">
+          {p.decisions.map((d) => (
+            <div key={d.choice} className="grid gap-2 py-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
+              <dt className="font-medium">{d.choice}</dt>
+              <dd className="text-sm leading-relaxed text-muted">{d.why}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="mt-16 grid gap-10 md:grid-cols-[1fr_2fr]">
         <h2 className="font-mono text-xs tracking-widest text-muted uppercase">Stack</h2>
         <div className="flex flex-wrap gap-2">
           {p.stack.map((s) => (

@@ -14,6 +14,8 @@ export interface Project {
   highlights: string[];
   challenges: string[];
   solutions: string[];
+  /** The main technical choices, each with the reason it was picked. */
+  decisions: { choice: string; why: string }[];
   stack: string[];
 }
 
