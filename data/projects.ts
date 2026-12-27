@@ -44,6 +44,7 @@ const projects: Project[] = [
     tagline: "Fashion e-commerce: storefront, API and admin panel",
     meta: "Live store · 1 month",
     categories: ["E-commerce", "Web App"],
+    thumbnail: "/projects/casual_lovers.webp",
     url: "https://casualloversbd.com",
     summary:
       "A complete online clothing store built for Bangladesh: a server-rendered storefront, a REST API and a staff admin panel. It covers product variants, combo offers, ad landing pages with their own checkout, cash on delivery and courier booking.",
